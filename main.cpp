@@ -172,7 +172,7 @@ string editText(const string& text) {
 void printWords(const vector<string>& words) {
     int i;
     if (words.size() == 0) {
-        cout << "Ïîäõîäÿùèõ ñëîâ íåò\n";
+        cout << "ÐŸÐ¾Ð´Ñ…Ð¾Ð´ÑÑ‰Ð¸Ñ… ÑÐ»Ð¾Ð² Ð½ÐµÑ‚\n";
         return;
     }
     for (i = 0; i < (int)words.size(); i++) {
@@ -382,7 +382,7 @@ void printVertical(const vector<string>& words) {
 void printColumns(const vector<string>& words) {
     int count = (int)words.size();
     if (count == 0) {
-        cout << "Íåò ñëîâ äëÿ âûâîäà\n";
+        cout << "ÐÐµÑ‚ ÑÐ»Ð¾Ð² Ð´Ð»Ñ Ð²Ñ‹Ð²Ð¾Ð´Ð°\n";
         return;
     }
     int columns = 2;
@@ -419,7 +419,7 @@ void printColumns(const vector<string>& words) {
 void printPositions(const int positions[], int count) {
     int i;
     if (count == 0) {
-        cout << "âõîæäåíèé íåò";
+        cout << "Ð²Ñ…Ð¾Ð¶Ð´ÐµÐ½Ð¸Ð¹ Ð½ÐµÑ‚";
         return;
     }
     for (i = 0; i < count; i++) {
@@ -567,15 +567,15 @@ string toLowerCopy(const string& text) {
 
 void promptSearch(int choice, const string& editedText) {
     string pattern;
-    cout << "Ïîèñê áåç ó÷åòà ðåãèñòðà. Ââåäèòå ïîäñòðîêó: ";
+    cout << "ÐŸÐ¾Ð¸ÑÐº Ð±ÐµÐ· ÑƒÑ‡ÐµÑ‚Ð° Ñ€ÐµÐ³Ð¸ÑÑ‚Ñ€Ð°. Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð¿Ð¾Ð´ÑÑ‚Ñ€Ð¾ÐºÑƒ: ";
     getline(cin, pattern);
     if (pattern.length() == 0) {
-        cout << "Ïóñòàÿ ïîäñòðîêà íå èùåòñÿ.\n";
+        cout << "ÐŸÑƒÑÑ‚Ð°Ñ Ð¿Ð¾Ð´ÑÑ‚Ñ€Ð¾ÐºÐ° Ð½Ðµ Ð¸Ñ‰ÐµÑ‚ÑÑ.\n";
         return;
     }
     if ((int)editedText.length() > MAX_TEXT_LENGTH ||
         (int)pattern.length() > MAX_PATTERN_LENGTH) {
-        cout << "Òåêñò èëè îáðàçåö ñëèøêîì äëèííûé äëÿ ïîèñêà.\n";
+        cout << "Ð¢ÐµÐºÑÑ‚ Ð¸Ð»Ð¸ Ð¾Ð±Ñ€Ð°Ð·ÐµÑ† ÑÐ»Ð¸ÑˆÐºÐ¾Ð¼ Ð´Ð»Ð¸Ð½Ð½Ñ‹Ð¹ Ð´Ð»Ñ Ð¿Ð¾Ð¸ÑÐºÐ°.\n";
         return;
     }
 
@@ -587,28 +587,28 @@ void promptSearch(int choice, const string& editedText) {
 
     if (choice == 19 || choice == 22) {
         linearCount = linearSearchAll(searchText, searchPattern, linearPositions);
-        cout << "Ëèíåéíûé ïîèñê: ";
+        cout << "Ð›Ð¸Ð½ÐµÐ¹Ð½Ñ‹Ð¹ Ð¿Ð¾Ð¸ÑÐº: ";
         printPositions(linearPositions, linearCount);
         cout << "\n";
     }
     if (choice == 20 || choice == 22) {
         kmpCount = kmpSearchAll(searchText, searchPattern, kmpPositions);
-        cout << "ÊÌÏ: ";
+        cout << "ÐšÐœÐŸ: ";
         printPositions(kmpPositions, kmpCount);
         cout << "\n";
     }
     if (choice == 21 || choice == 22) {
         bmCount = boyerMooreSearchAll(searchText, searchPattern, bmPositions);
-        cout << "Áîéåð-Ìóð: ";
+        cout << "Ð‘Ð¾Ð¹ÐµÑ€-ÐœÑƒÑ€: ";
         printPositions(bmPositions, bmCount);
         cout << "\n";
     }
     if (choice == 22) {
         if (positionsAreEqual(linearPositions, linearCount, kmpPositions, kmpCount) &&
             positionsAreEqual(linearPositions, linearCount, bmPositions, bmCount)) {
-            cout << "Ðåçóëüòàòû òðåõ àëãîðèòìîâ ñîâïàäàþò.\n";
+            cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ñ‹ Ñ‚Ñ€ÐµÑ… Ð°Ð»Ð³Ð¾Ñ€Ð¸Ñ‚Ð¼Ð¾Ð² ÑÐ¾Ð²Ð¿Ð°Ð´Ð°ÑŽÑ‚.\n";
         } else {
-            cout << "Ðåçóëüòàòû àëãîðèòìîâ ðàçëè÷àþòñÿ.\n";
+            cout << "Ð ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚Ñ‹ Ð°Ð»Ð³Ð¾Ñ€Ð¸Ñ‚Ð¼Ð¾Ð² Ñ€Ð°Ð·Ð»Ð¸Ñ‡Ð°ÑŽÑ‚ÑÑ.\n";
         }
     }
 }
@@ -681,53 +681,53 @@ void runBenchmarkCase(const string& caseName, const string& text,
          << setw(12) << kmpTime
          << setw(12) << bmTime
          << setw(11) << c1
-         << setw(9) << (same ? "OK" : "ÐÀÇÍÛÅ") << "\n";
+         << setw(9) << (same ? "OK" : "Ð ÐÐ—ÐÐ«Ð•") << "\n";
 }
 
 void runBenchmarks() {
     benchmarkSink = 0;
-    cout << "\nÑðåäíåå âðåìÿ îäíîãî ïîèñêà, ìèêðîñåêóíäû:\n";
-    cout << left << setw(10) << "Òåêñò"
-         << right << setw(8) << "Äëèíà"
-         << setw(9) << "Îáðàçåö"
-         << setw(9) << "Ïîâòîðû"
-         << setw(12) << "Ëèíåéíûé"
-         << setw(12) << "ÊÌÏ"
-         << setw(12) << "Áîéåð-Ìóð"
-         << setw(11) << "Âõîæäåíèé"
-         << setw(9) << "Ïðîâåðêà" << "\n";
+    cout << "\nÐ¡Ñ€ÐµÐ´Ð½ÐµÐµ Ð²Ñ€ÐµÐ¼Ñ Ð¾Ð´Ð½Ð¾Ð³Ð¾ Ð¿Ð¾Ð¸ÑÐºÐ°, Ð¼Ð¸ÐºÑ€Ð¾ÑÐµÐºÑƒÐ½Ð´Ñ‹:\n";
+    cout << left << setw(10) << "Ð¢ÐµÐºÑÑ‚"
+         << right << setw(8) << "Ð”Ð»Ð¸Ð½Ð°"
+         << setw(9) << "ÐžÐ±Ñ€Ð°Ð·ÐµÑ†"
+         << setw(9) << "ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€Ñ‹"
+         << setw(12) << "Ð›Ð¸Ð½ÐµÐ¹Ð½Ñ‹Ð¹"
+         << setw(12) << "ÐšÐœÐŸ"
+         << setw(12) << "Ð‘Ð¾Ð¹ÐµÑ€-ÐœÑƒÑ€"
+         << setw(11) << "Ð’Ñ…Ð¾Ð¶Ð´ÐµÐ½Ð¸Ð¹"
+         << setw(9) << "ÐŸÑ€Ð¾Ð²ÐµÑ€ÐºÐ°" << "\n";
     cout << fixed << setprecision(3);
 
     string shortText = generateTestText(2000, "abcdefghij");
     string shortPattern = "abc";
-    runBenchmarkCase("Êîðîòêèé", shortText, shortPattern, 1000);
+    runBenchmarkCase("ÐšÐ¾Ñ€Ð¾Ñ‚ÐºÐ¸Ð¹", shortText, shortPattern, 1000);
 
     string middleText = generateTestText(20000, "abcdefghijklmnopqrstuvwxyz0123456789");
     string middlePattern = "xyz012";
-    runBenchmarkCase("Ñðåäíèé", middleText, middlePattern, 100);
+    runBenchmarkCase("Ð¡Ñ€ÐµÐ´Ð½Ð¸Ð¹", middleText, middlePattern, 100);
 
     string longText = generateTestText(80000, "0123456789abcdefghijklmnopqrstuvwxyz");
     string longPattern = "uvwxyz012345";
-    runBenchmarkCase("Äëèííûé", longText, longPattern, 1000);
+    runBenchmarkCase("Ð”Ð»Ð¸Ð½Ð½Ñ‹Ð¹", longText, longPattern, 1000);
 
     string worstText = generateTestText(10000, "a");
     string worstPattern = "aaaaaaaaaaaaaaaaaaaab";
-    runBenchmarkCase("Õóäøèé", worstText, worstPattern, 100);
+    runBenchmarkCase("Ð¥ÑƒÐ´ÑˆÐ¸Ð¹", worstText, worstPattern, 100);
 
 }
 
 void showFinalSummary() {
-    cout << "\n========== ÈÒÎÃÎÂÛÅ ÑÂÅÄÅÍÈß ==========\n";
-    cout << "1. Íàèâíûé ïîèñê ïðîâåðÿåò îáðàçåö ñ êàæäîé âîçìîæíîé ïîçèöèè.\n";
-    cout << "2. ÊÌÏ èñïîëüçóåò ïðåôèêñ-ôóíêöèþ, ÷òîáû íå ïîâòîðÿòü ñðàâíåíèÿ.\n";
-    cout << "3. Áîéåð-Ìóð ñðàâíèâàåò ñïðàâà íàëåâî è èñïîëüçóåò äâå òàáëèöû ñäâèãîâ.\n";
-    cout << "4. Âñå àëãîðèòìû íàõîäÿò âñå âõîæäåíèÿ, âêëþ÷àÿ ïåðåñåêàþùèåñÿ.\n";
+    cout << "\n========== Ð˜Ð¢ÐžÐ“ÐžÐ’Ð«Ð• Ð¡Ð’Ð•Ð”Ð•ÐÐ˜Ð¯ ==========\n";
+    cout << "1. ÐÐ°Ð¸Ð²Ð½Ñ‹Ð¹ Ð¿Ð¾Ð¸ÑÐº Ð¿Ñ€Ð¾Ð²ÐµÑ€ÑÐµÑ‚ Ð¾Ð±Ñ€Ð°Ð·ÐµÑ† Ñ ÐºÐ°Ð¶Ð´Ð¾Ð¹ Ð²Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð¾Ð¹ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ð¸.\n";
+    cout << "2. ÐšÐœÐŸ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·ÑƒÐµÑ‚ Ð¿Ñ€ÐµÑ„Ð¸ÐºÑ-Ñ„ÑƒÐ½ÐºÑ†Ð¸ÑŽ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ð½Ðµ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€ÑÑ‚ÑŒ ÑÑ€Ð°Ð²Ð½ÐµÐ½Ð¸Ñ.\n";
+    cout << "3. Ð‘Ð¾Ð¹ÐµÑ€-ÐœÑƒÑ€ ÑÑ€Ð°Ð²Ð½Ð¸Ð²Ð°ÐµÑ‚ ÑÐ¿Ñ€Ð°Ð²Ð° Ð½Ð°Ð»ÐµÐ²Ð¾ Ð¸ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·ÑƒÐµÑ‚ Ð´Ð²Ðµ Ñ‚Ð°Ð±Ð»Ð¸Ñ†Ñ‹ ÑÐ´Ð²Ð¸Ð³Ð¾Ð².\n";
+    cout << "4. Ð’ÑÐµ Ð°Ð»Ð³Ð¾Ñ€Ð¸Ñ‚Ð¼Ñ‹ Ð½Ð°Ñ…Ð¾Ð´ÑÑ‚ Ð²ÑÐµ Ð²Ñ…Ð¾Ð¶Ð´ÐµÐ½Ð¸Ñ, Ð²ÐºÐ»ÑŽÑ‡Ð°Ñ Ð¿ÐµÑ€ÐµÑÐµÐºÐ°ÑŽÑ‰Ð¸ÐµÑÑ.\n";
     runBenchmarks();
-    cout << "\nÂûâîäû:\n";
-    cout << "- Íàèâíûé ïîèñê ïðîùå âñåãî ïîíÿòü, íî îí ïîâòîðÿåò ÷àñòü ñðàâíåíèé.\n";
-    cout << "- ÊÌÏ èñïîëüçóåò ñîâïàäàþùèå ïðåôèêñû è ñóôôèêñû îáðàçöà.\n";
-    cout << "- Áîéåð-Ìóð ìîæåò ïðîïóñêàòü íåñêîëüêî ïîçèöèé çà îäèí øàã.\n";
-    cout << "- Âðåìÿ çàâèñèò îò äëèíû òåêñòà, îáðàçöà è ñîäåðæèìîãî ñòðîêè.\n";
+    cout << "\nÐ’Ñ‹Ð²Ð¾Ð´Ñ‹:\n";
+    cout << "- ÐÐ°Ð¸Ð²Ð½Ñ‹Ð¹ Ð¿Ð¾Ð¸ÑÐº Ð¿Ñ€Ð¾Ñ‰Ðµ Ð²ÑÐµÐ³Ð¾ Ð¿Ð¾Ð½ÑÑ‚ÑŒ, Ð½Ð¾ Ð¾Ð½ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€ÑÐµÑ‚ Ñ‡Ð°ÑÑ‚ÑŒ ÑÑ€Ð°Ð²Ð½ÐµÐ½Ð¸Ð¹.\n";
+    cout << "- ÐšÐœÐŸ Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·ÑƒÐµÑ‚ ÑÐ¾Ð²Ð¿Ð°Ð´Ð°ÑŽÑ‰Ð¸Ðµ Ð¿Ñ€ÐµÑ„Ð¸ÐºÑÑ‹ Ð¸ ÑÑƒÑ„Ñ„Ð¸ÐºÑÑ‹ Ð¾Ð±Ñ€Ð°Ð·Ñ†Ð°.\n";
+    cout << "- Ð‘Ð¾Ð¹ÐµÑ€-ÐœÑƒÑ€ Ð¼Ð¾Ð¶ÐµÑ‚ Ð¿Ñ€Ð¾Ð¿ÑƒÑÐºÐ°Ñ‚ÑŒ Ð½ÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ð¹ Ð·Ð° Ð¾Ð´Ð¸Ð½ ÑˆÐ°Ð³.\n";
+    cout << "- Ð’Ñ€ÐµÐ¼Ñ Ð·Ð°Ð²Ð¸ÑÐ¸Ñ‚ Ð¾Ñ‚ Ð´Ð»Ð¸Ð½Ñ‹ Ñ‚ÐµÐºÑÑ‚Ð°, Ð¾Ð±Ñ€Ð°Ð·Ñ†Ð° Ð¸ ÑÐ¾Ð´ÐµÑ€Ð¶Ð¸Ð¼Ð¾Ð³Ð¾ ÑÑ‚Ñ€Ð¾ÐºÐ¸.\n";
     cout << "=======================================\n";
 }
 
@@ -758,11 +758,11 @@ vector<string> removeDuplicates(const vector<string>& words) {
 }
 
 void showDuplicateRemoval(const vector<string>& words) {
-    cout << "\nÂàðèàíò ¹2. Óäàëåíèå äóáëèêàòîâ ñëîâ.\n";
-    cout << "Èñõîäíàÿ ïîñëåäîâàòåëüíîñòü: ";
+    cout << "\nÐ’Ð°Ñ€Ð¸Ð°Ð½Ñ‚ â„–2. Ð£Ð´Ð°Ð»ÐµÐ½Ð¸Ðµ Ð´ÑƒÐ±Ð»Ð¸ÐºÐ°Ñ‚Ð¾Ð² ÑÐ»Ð¾Ð².\n";
+    cout << "Ð˜ÑÑ…Ð¾Ð´Ð½Ð°Ñ Ð¿Ð¾ÑÐ»ÐµÐ´Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚ÑŒ: ";
     printWords(words);
     vector<string> uniqueWords = removeDuplicates(words);
-    cout << "Íîâàÿ ïîñëåäîâàòåëüíîñòü: ";
+    cout << "ÐÐ¾Ð²Ð°Ñ Ð¿Ð¾ÑÐ»ÐµÐ´Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚ÑŒ: ";
     printWords(uniqueWords);
 }
 
@@ -789,19 +789,19 @@ int readInteger(const string& prompt) {
 }
 
 bool readSourceText(string& source) {
-    int mode = readInteger("Âûáåðèòå ââîä: 1 - êëàâèàòóðà, 2 - ôàéë: ");
+    int mode = readInteger("Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð²Ð²Ð¾Ð´: 1 - ÐºÐ»Ð°Ð²Ð¸Ð°Ñ‚ÑƒÑ€Ð°, 2 - Ñ„Ð°Ð¹Ð»: ");
     if (mode == 1) {
-        cout << "Ââåäèòå òåêñò îäíîé ñòðîêîé: ";
+        cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ñ‚ÐµÐºÑÑ‚ Ð¾Ð´Ð½Ð¾Ð¹ ÑÑ‚Ñ€Ð¾ÐºÐ¾Ð¹: ";
         if (!getline(cin, source)) return false;
         return true;
     }
     if (mode == 2) {
         string fileName;
-        cout << "Ââåäèòå ïóòü ê ôàéëó: ";
+        cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð¿ÑƒÑ‚ÑŒ Ðº Ñ„Ð°Ð¹Ð»Ñƒ: ";
         if (!getline(cin, fileName)) return false;
         ifstream inputFile(fileName.c_str());
         if (!inputFile.is_open()) {
-            cout << "Íå óäàëîñü îòêðûòü ôàéë.\n";
+            cout << "ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚ÑŒ Ñ„Ð°Ð¹Ð».\n";
             return false;
         }
         string line;
@@ -815,7 +815,7 @@ bool readSourceText(string& source) {
         inputFile.close();
         return true;
     }
-    cout << "Ââåäèòå 1 èëè 2.\n";
+    cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ 1 Ð¸Ð»Ð¸ 2.\n";
     return false;
 }
 
@@ -826,69 +826,69 @@ bool loadData(string& sourceText, string& editedText, vector<string>& words) {
     int last = (int)newSource.length() - 1;
     while (last >= 0 && isSpaceSymbol(newSource[last])) last--;
     if (last < 0 || newSource[last] != '.') {
-        cout << "Â êîíöå òåêñòà äîëæíà ñòîÿòü òî÷êà.\n";
+        cout << "Ð’ ÐºÐ¾Ð½Ñ†Ðµ Ñ‚ÐµÐºÑÑ‚Ð° Ð´Ð¾Ð»Ð¶Ð½Ð° ÑÑ‚Ð¾ÑÑ‚ÑŒ Ñ‚Ð¾Ñ‡ÐºÐ°.\n";
         return false;
     }
 
     string newEdited = editText(newSource);
     vector<string> newWords = splitWords(newEdited);
     if (newWords.size() == 0) {
-        cout << "Â òåêñòå íå íàéäåíî íè îäíîãî ñëîâà.\n";
+        cout << "Ð’ Ñ‚ÐµÐºÑÑ‚Ðµ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½Ð¾ Ð½Ð¸ Ð¾Ð´Ð½Ð¾Ð³Ð¾ ÑÐ»Ð¾Ð²Ð°.\n";
         return false;
     }
     if (newWords.size() > 50) {
-        cout << "Â òåêñòå áîëüøå 50 ñëîâ. Òðåáóåòñÿ îò 1 äî 50 ñëîâ.\n";
+        cout << "Ð’ Ñ‚ÐµÐºÑÑ‚Ðµ Ð±Ð¾Ð»ÑŒÑˆÐµ 50 ÑÐ»Ð¾Ð². Ð¢Ñ€ÐµÐ±ÑƒÐµÑ‚ÑÑ Ð¾Ñ‚ 1 Ð´Ð¾ 50 ÑÐ»Ð¾Ð².\n";
         return false;
     }
     int i;
     for (i = 0; i < (int)newWords.size(); i++) {
         int wordLength = (int)newWords[i].length();
         if (wordLength < 1 || wordLength > 10) {
-            cout << "Ñëîâî \"" << newWords[i]
-                 << "\" èìååò íåäîïóñòèìóþ äëèíó (íóæíî 1-10).\n";
+            cout << "Ð¡Ð»Ð¾Ð²Ð¾ \"" << newWords[i]
+                 << "\" Ð¸Ð¼ÐµÐµÑ‚ Ð½ÐµÐ´Ð¾Ð¿ÑƒÑÑ‚Ð¸Ð¼ÑƒÑŽ Ð´Ð»Ð¸Ð½Ñƒ (Ð½ÑƒÐ¶Ð½Ð¾ 1-10).\n";
             return false;
         }
     }
     sourceText = newSource;
     editedText = newEdited;
     words = newWords;
-    cout << "Òåêñò çàãðóæåí. Êîëè÷åñòâî ñëîâ: " << words.size() << "\n";
+    cout << "Ð¢ÐµÐºÑÑ‚ Ð·Ð°Ð³Ñ€ÑƒÐ¶ÐµÐ½. ÐšÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ ÑÐ»Ð¾Ð²: " << words.size() << "\n";
     return true;
 }
 
 void promptRemoval(const vector<string>& words) {
     string toRemove;
-    cout << "Ââåäèòå áóêâû è öèôðû äëÿ óäàëåíèÿ: ";
+    cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð±ÑƒÐºÐ²Ñ‹ Ð¸ Ñ†Ð¸Ñ„Ñ€Ñ‹ Ð´Ð»Ñ ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ñ: ";
     if (getline(cin, toRemove)) { printWords(removeCharacters(words, toRemove)); }
 }
 
 void printMenu() {
-    cout << "\n========== ÌÅÍÞ ËÀÁÎÐÀÒÎÐÍÎÉ ÐÀÁÎÒÛ ==========\n";
-    cout << "1. Ââåñòè íîâûé òåêñò\n";
-    cout << "2. Óáðàòü ëèøíèå ïðîáåëû\n";
-    cout << "3. Óáðàòü ëèøíèå çíàêè ïðåïèíàíèÿ\n";
-    cout << "4. Èñïðàâèòü ðåãèñòð\n";
-    cout << "5. Îòðåäàêòèðîâàòü òåêñò öåëèêîì\n";
-    cout << "6. Îáðàòíûé ïîðÿäîê ñëîâ\n";
-    cout << "7. Àëôàâèòíûé ïîðÿäîê ñëîâ\n";
-    cout << "8. Ñëîâà áåç öèôð\n";
-    cout << "9. Ñëîâà ñ ïîâòîðÿþùèìèñÿ áóêâàìè\n";
-    cout << "10. Ñëîâà ñ ïîâòîðîì ïåðâîé áóêâû\n";
-    cout << "11. Ãðóïïèðîâêà ñëîâ ïî òèïó\n";
-    cout << "12. Ñäåëàòü ïåðâóþ áóêâó çàãëàâíîé\n";
-    cout << "13. Âûâåñòè äëèíû ñëîâ\n";
-    cout << "14. Óäàëèòü çàäàííûå ñèìâîëû\n";
-    cout << "15. Çàìåíèòü öèôðû áóêâàìè\n";
-    cout << "16. Ïåðåíåñòè öèôðû â êîíåö ñëîâà\n";
-    cout << "17. Âûâåñòè ñëîâà âåðòèêàëüíî\n";
-    cout << "18. Âûâåñòè ñëîâà â êîëîíêàõ\n";
-    cout << "19. Ëèíåéíûé ïîèñê\n";
-    cout << "20. Ïîèñê ÊÌÏ\n";
-    cout << "21. Ïîèñê Áîéåðà-Ìóðà\n";
-    cout << "22. Ïîèñê âñåìè òðåìÿ àëãîðèòìàìè\n";
-    cout << "23. Èòîãîâîå îïèñàíèå, çàìåðû è âûâîäû\n";
-    cout << "24. Èíäèâèäóàëüíîå çàäàíèå: óäàëèòü äóáëèêàòû\n";
-    cout << "0. Âûõîä\n";
+    cout << "\n========== ÐœÐ•ÐÐ® Ð›ÐÐ‘ÐžÐ ÐÐ¢ÐžÐ ÐÐžÐ™ Ð ÐÐ‘ÐžÐ¢Ð« ==========\n";
+    cout << "1. Ð’Ð²ÐµÑÑ‚Ð¸ Ð½Ð¾Ð²Ñ‹Ð¹ Ñ‚ÐµÐºÑÑ‚\n";
+    cout << "2. Ð£Ð±Ñ€Ð°Ñ‚ÑŒ Ð»Ð¸ÑˆÐ½Ð¸Ðµ Ð¿Ñ€Ð¾Ð±ÐµÐ»Ñ‹\n";
+    cout << "3. Ð£Ð±Ñ€Ð°Ñ‚ÑŒ Ð»Ð¸ÑˆÐ½Ð¸Ðµ Ð·Ð½Ð°ÐºÐ¸ Ð¿Ñ€ÐµÐ¿Ð¸Ð½Ð°Ð½Ð¸Ñ\n";
+    cout << "4. Ð˜ÑÐ¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ Ñ€ÐµÐ³Ð¸ÑÑ‚Ñ€\n";
+    cout << "5. ÐžÑ‚Ñ€ÐµÐ´Ð°ÐºÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ñ‚ÐµÐºÑÑ‚ Ñ†ÐµÐ»Ð¸ÐºÐ¾Ð¼\n";
+    cout << "6. ÐžÐ±Ñ€Ð°Ñ‚Ð½Ñ‹Ð¹ Ð¿Ð¾Ñ€ÑÐ´Ð¾Ðº ÑÐ»Ð¾Ð²\n";
+    cout << "7. ÐÐ»Ñ„Ð°Ð²Ð¸Ñ‚Ð½Ñ‹Ð¹ Ð¿Ð¾Ñ€ÑÐ´Ð¾Ðº ÑÐ»Ð¾Ð²\n";
+    cout << "8. Ð¡Ð»Ð¾Ð²Ð° Ð±ÐµÐ· Ñ†Ð¸Ñ„Ñ€\n";
+    cout << "9. Ð¡Ð»Ð¾Ð²Ð° Ñ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€ÑÑŽÑ‰Ð¸Ð¼Ð¸ÑÑ Ð±ÑƒÐºÐ²Ð°Ð¼Ð¸\n";
+    cout << "10. Ð¡Ð»Ð¾Ð²Ð° Ñ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ð¾Ð¼ Ð¿ÐµÑ€Ð²Ð¾Ð¹ Ð±ÑƒÐºÐ²Ñ‹\n";
+    cout << "11. Ð“Ñ€ÑƒÐ¿Ð¿Ð¸Ñ€Ð¾Ð²ÐºÐ° ÑÐ»Ð¾Ð² Ð¿Ð¾ Ñ‚Ð¸Ð¿Ñƒ\n";
+    cout << "12. Ð¡Ð´ÐµÐ»Ð°Ñ‚ÑŒ Ð¿ÐµÑ€Ð²ÑƒÑŽ Ð±ÑƒÐºÐ²Ñƒ Ð·Ð°Ð³Ð»Ð°Ð²Ð½Ð¾Ð¹\n";
+    cout << "13. Ð’Ñ‹Ð²ÐµÑÑ‚Ð¸ Ð´Ð»Ð¸Ð½Ñ‹ ÑÐ»Ð¾Ð²\n";
+    cout << "14. Ð£Ð´Ð°Ð»Ð¸Ñ‚ÑŒ Ð·Ð°Ð´Ð°Ð½Ð½Ñ‹Ðµ ÑÐ¸Ð¼Ð²Ð¾Ð»Ñ‹\n";
+    cout << "15. Ð—Ð°Ð¼ÐµÐ½Ð¸Ñ‚ÑŒ Ñ†Ð¸Ñ„Ñ€Ñ‹ Ð±ÑƒÐºÐ²Ð°Ð¼Ð¸\n";
+    cout << "16. ÐŸÐµÑ€ÐµÐ½ÐµÑÑ‚Ð¸ Ñ†Ð¸Ñ„Ñ€Ñ‹ Ð² ÐºÐ¾Ð½ÐµÑ† ÑÐ»Ð¾Ð²Ð°\n";
+    cout << "17. Ð’Ñ‹Ð²ÐµÑÑ‚Ð¸ ÑÐ»Ð¾Ð²Ð° Ð²ÐµÑ€Ñ‚Ð¸ÐºÐ°Ð»ÑŒÐ½Ð¾\n";
+    cout << "18. Ð’Ñ‹Ð²ÐµÑÑ‚Ð¸ ÑÐ»Ð¾Ð²Ð° Ð² ÐºÐ¾Ð»Ð¾Ð½ÐºÐ°Ñ…\n";
+    cout << "19. Ð›Ð¸Ð½ÐµÐ¹Ð½Ñ‹Ð¹ Ð¿Ð¾Ð¸ÑÐº\n";
+    cout << "20. ÐŸÐ¾Ð¸ÑÐº ÐšÐœÐŸ\n";
+    cout << "21. ÐŸÐ¾Ð¸ÑÐº Ð‘Ð¾Ð¹ÐµÑ€Ð°-ÐœÑƒÑ€Ð°\n";
+    cout << "22. ÐŸÐ¾Ð¸ÑÐº Ð²ÑÐµÐ¼Ð¸ Ñ‚Ñ€ÐµÐ¼Ñ Ð°Ð»Ð³Ð¾Ñ€Ð¸Ñ‚Ð¼Ð°Ð¼Ð¸\n";
+    cout << "23. Ð˜Ñ‚Ð¾Ð³Ð¾Ð²Ð¾Ðµ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸Ðµ, Ð·Ð°Ð¼ÐµÑ€Ñ‹ Ð¸ Ð²Ñ‹Ð²Ð¾Ð´Ñ‹\n";
+    cout << "24. Ð˜Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ð¾Ðµ Ð·Ð°Ð´Ð°Ð½Ð¸Ðµ: ÑƒÐ´Ð°Ð»Ð¸Ñ‚ÑŒ Ð´ÑƒÐ±Ð»Ð¸ÐºÐ°Ñ‚Ñ‹\n";
+    cout << "0. Ð’Ñ‹Ñ…Ð¾Ð´\n";
     cout << "==============================================\n";
 }
 
@@ -971,7 +971,7 @@ int main() {
 
     while (programWorks) {
         printMenu();
-        int choice = readInteger("Âûáåðèòå ïóíêò ìåíþ: ");
+        int choice = readInteger("Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð¿ÑƒÐ½ÐºÑ‚ Ð¼ÐµÐ½ÑŽ: ");
 
         if (!cin) {
             break;
@@ -986,12 +986,12 @@ int main() {
             summaryShown = true;
         } else if ((choice >= 2 && choice <= 22) || choice == 24) {
             if (!dataLoaded) {
-                cout << "Ñíà÷àëà ââåäèòå òåêñò ÷åðåç ïóíêò 1.\n";
+                cout << "Ð¡Ð½Ð°Ñ‡Ð°Ð»Ð° Ð²Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ñ‚ÐµÐºÑÑ‚ Ñ‡ÐµÑ€ÐµÐ· Ð¿ÑƒÐ½ÐºÑ‚ 1.\n";
             } else {
                 runTextOperation(choice, sourceText, editedText, words);
             }
         } else {
-            cout << "Íåèçâåñòíûé ïóíêò ìåíþ.\n";
+            cout << "ÐÐµÐ¸Ð·Ð²ÐµÑÑ‚Ð½Ñ‹Ð¹ Ð¿ÑƒÐ½ÐºÑ‚ Ð¼ÐµÐ½ÑŽ.\n";
         }
     }
 
@@ -999,6 +999,6 @@ int main() {
         showFinalSummary();
     }
 
-    cout << "\nÏðîãðàììà çàâåðøåíà.\n";
+    cout << "\nÐŸÑ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ð° Ð·Ð°Ð²ÐµÑ€ÑˆÐµÐ½Ð°.\n";
     return 0;
 }
