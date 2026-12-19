@@ -9,18 +9,6 @@
 #endif
 using namespace std;
 
-const int MAX_TEXT_LENGTH = 200000;
-const int MAX_PATTERN_LENGTH = 200000;
-
-int linearPositions[MAX_TEXT_LENGTH + 1];
-int kmpPositions[MAX_TEXT_LENGTH + 1];
-int bmPositions[MAX_TEXT_LENGTH + 1];
-int benchmarkPositions[MAX_TEXT_LENGTH + 1];
-int prefixArray[MAX_PATTERN_LENGTH + 2];
-int bmShift[MAX_PATTERN_LENGTH + 2];
-int bmBorder[MAX_PATTERN_LENGTH + 2];
-int benchmarkSink = 0;
-
 bool isLetter(char symbol) {
     unsigned char code = (unsigned char)symbol;
     if (code >= 65 && code <= 90) return true;
@@ -416,143 +404,154 @@ void printColumns(const vector<string>& words) {
     }
 }
 
-void printPositions(const int positions[], int count) {
+bool searchLengthsAllowed(const string& text, const string& pattern) {
+    const int maxTextLength = 200000;
+    const int maxPatternLength = 200000;
+    return (int)text.length() <= maxTextLength &&
+           (int)pattern.length() <= maxPatternLength;
+}
+
+void printPositions(const vector<int>& positions) {
     int i;
-    if (count == 0) {
+    if (positions.size() == 0) {
         cout << "вхождений нет";
         return;
     }
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < (int)positions.size(); i++) {
         if (i > 0) cout << ", ";
         cout << positions[i] + 1;
     }
 }
 
-int linearSearchAll(const string& text, const string& pattern, int positions[]) {
+vector<int> linearSearchAll(const string& text, const string& pattern) {
+    vector<int> positions;
     int n = (int)text.length();
     int m = (int)pattern.length();
-    int count = 0;
     int i;
     int j;
-    if (m == 0 || m > n || n > MAX_TEXT_LENGTH || m > MAX_PATTERN_LENGTH) { return 0; }
+    if (m == 0 || m > n || !searchLengthsAllowed(text, pattern)) {
+        return positions;
+    }
     for (i = 0; i <= n - m; i++) {
         j = 0;
         while (j < m && text[i + j] == pattern[j]) j++;
-        if (j == m) {
-            positions[count] = i;
-            count++;
-        }
+        if (j == m) positions.push_back(i);
     }
-    return count;
+    return positions;
 }
 
-void buildPrefixFunction(const string& pattern) {
+vector<int> buildPrefixFunction(const string& pattern) {
     int m = (int)pattern.length();
+    vector<int> prefix(m, 0);
     int i = 1;
     int matched = 0;
-    if (m <= 0) return;
-    prefixArray[0] = 0;
     while (i < m) {
         if (pattern[i] == pattern[matched]) {
             matched++;
-            prefixArray[i] = matched;
+            prefix[i] = matched;
             i++;
         } else if (matched > 0) {
-            matched = prefixArray[matched - 1];
+            matched = prefix[matched - 1];
         } else {
-            prefixArray[i] = 0;
+            prefix[i] = 0;
             i++;
         }
     }
+    return prefix;
 }
 
-int kmpSearchAll(const string& text, const string& pattern, int positions[]) {
+vector<int> kmpSearchAll(const string& text, const string& pattern) {
+    vector<int> positions;
     int n = (int)text.length();
     int m = (int)pattern.length();
-    int count = 0;
     int i = 0;
     int j = 0;
-    if (m == 0 || m > n || n > MAX_TEXT_LENGTH || m > MAX_PATTERN_LENGTH) { return 0; }
-    buildPrefixFunction(pattern);
+    if (m == 0 || m > n || !searchLengthsAllowed(text, pattern)) {
+        return positions;
+    }
+    vector<int> prefix = buildPrefixFunction(pattern);
     while (i < n) {
         if (text[i] == pattern[j]) {
             i++;
             j++;
             if (j == m) {
-                positions[count] = i - m;
-                count++;
-                j = prefixArray[j - 1];
+                positions.push_back(i - m);
+                j = prefix[j - 1];
             }
         } else if (j > 0) {
-            j = prefixArray[j - 1];
+            j = prefix[j - 1];
         } else {
             i++;
         }
     }
-    return count;
+    return positions;
 }
 
-void buildGoodSuffixTable(const string& pattern) {
+vector<int> buildGoodSuffixTable(const string& pattern) {
     int m = (int)pattern.length();
+    vector<int> shift(m + 1, 0);
+    vector<int> border(m + 1, 0);
     int i = m;
     int j = m + 1;
-    int k;
-    for (k = 0; k <= m; k++) bmShift[k] = 0;
-    bmBorder[m] = m + 1;
+    border[m] = m + 1;
     while (i > 0) {
         while (j <= m && pattern[i - 1] != pattern[j - 1]) {
-            if (bmShift[j] == 0) bmShift[j] = j - i;
-            j = bmBorder[j];
+            if (shift[j] == 0) shift[j] = j - i;
+            j = border[j];
         }
         i--;
         j--;
-        bmBorder[i] = j;
+        border[i] = j;
     }
-    j = bmBorder[0];
+    j = border[0];
     for (i = 0; i <= m; i++) {
-        if (bmShift[i] == 0) bmShift[i] = j;
-        if (i == j) j = bmBorder[j];
+        if (shift[i] == 0) shift[i] = j;
+        if (i == j) j = border[j];
     }
+    if (shift[0] < 1) shift[0] = 1;
+    return shift;
 }
 
-int boyerMooreSearchAll(const string& text, const string& pattern, int positions[]) {
+vector<int> boyerMooreSearchAll(const string& text, const string& pattern) {
+    vector<int> positions;
     int n = (int)text.length();
     int m = (int)pattern.length();
-    int count = 0;
     int lastOccurrence[256];
     int i;
-    if (m == 0 || m > n || n > MAX_TEXT_LENGTH || m > MAX_PATTERN_LENGTH) { return 0; }
+    if (m == 0 || m > n || !searchLengthsAllowed(text, pattern)) {
+        return positions;
+    }
     for (i = 0; i < 256; i++) lastOccurrence[i] = -1;
     for (i = 0; i < m; i++) {
         unsigned char code = (unsigned char)pattern[i];
         lastOccurrence[code] = i;
     }
-    buildGoodSuffixTable(pattern);
+    vector<int> goodSuffix = buildGoodSuffixTable(pattern);
     int shift = 0;
     while (shift <= n - m) {
         int j = m - 1;
         while (j >= 0 && pattern[j] == text[shift + j]) j--;
         if (j < 0) {
-            positions[count] = shift;
-            count++;
-            shift += bmShift[0];
+            positions.push_back(shift);
+            shift += goodSuffix[0];
         } else {
             unsigned char badSymbol = (unsigned char)text[shift + j];
             int badShift = j - lastOccurrence[badSymbol];
-            int goodShift = bmShift[j + 1];
+            int goodShift = goodSuffix[j + 1];
             if (badShift < 1) badShift = 1;
             if (goodShift > badShift) shift += goodShift;
             else shift += badShift;
         }
     }
-    return count;
+    return positions;
 }
 
-bool positionsAreEqual(const int first[], int firstCount,
-                       const int second[], int secondCount) {
+bool positionsAreEqual(const vector<int>& first, const vector<int>& second) {
     int i;
-    if (firstCount != secondCount) return false;
-    for (i = 0; i < firstCount; i++) { if (first[i] != second[i]) return false; }
+    if (first.size() != second.size()) return false;
+    for (i = 0; i < (int)first.size(); i++) {
+        if (first[i] != second[i]) return false;
+    }
     return true;
 }
 
@@ -573,39 +572,38 @@ void promptSearch(int choice, const string& editedText) {
         cout << "Пустая подстрока не ищется.\n";
         return;
     }
-    if ((int)editedText.length() > MAX_TEXT_LENGTH ||
-        (int)pattern.length() > MAX_PATTERN_LENGTH) {
+    if (!searchLengthsAllowed(editedText, pattern)) {
         cout << "Текст или образец слишком длинный для поиска.\n";
         return;
     }
 
     string searchText = toLowerCopy(editedText);
     string searchPattern = toLowerCopy(pattern);
-    int linearCount = 0;
-    int kmpCount = 0;
-    int bmCount = 0;
+    vector<int> linearPositions;
+    vector<int> kmpPositions;
+    vector<int> bmPositions;
 
     if (choice == 19 || choice == 22) {
-        linearCount = linearSearchAll(searchText, searchPattern, linearPositions);
+        linearPositions = linearSearchAll(searchText, searchPattern);
         cout << "Линейный поиск: ";
-        printPositions(linearPositions, linearCount);
+        printPositions(linearPositions);
         cout << "\n";
     }
     if (choice == 20 || choice == 22) {
-        kmpCount = kmpSearchAll(searchText, searchPattern, kmpPositions);
+        kmpPositions = kmpSearchAll(searchText, searchPattern);
         cout << "КМП: ";
-        printPositions(kmpPositions, kmpCount);
+        printPositions(kmpPositions);
         cout << "\n";
     }
     if (choice == 21 || choice == 22) {
-        bmCount = boyerMooreSearchAll(searchText, searchPattern, bmPositions);
+        bmPositions = boyerMooreSearchAll(searchText, searchPattern);
         cout << "Бойер-Мур: ";
-        printPositions(bmPositions, bmCount);
+        printPositions(bmPositions);
         cout << "\n";
     }
     if (choice == 22) {
-        if (positionsAreEqual(linearPositions, linearCount, kmpPositions, kmpCount) &&
-            positionsAreEqual(linearPositions, linearCount, bmPositions, bmCount)) {
+        if (positionsAreEqual(linearPositions, kmpPositions) &&
+            positionsAreEqual(linearPositions, bmPositions)) {
             cout << "Результаты трех алгоритмов совпадают.\n";
         } else {
             cout << "Результаты алгоритмов различаются.\n";
@@ -624,11 +622,12 @@ string generateTestText(int length, const string& alphabet) {
 
 double measureLinearTime(const string& text, const string& pattern, int iterations) {
     int i;
-    int count;
+    volatile int checksum = 0;
+    if (iterations <= 0) return 0.0;
     chrono::steady_clock::time_point startTime = chrono::steady_clock::now();
     for (i = 0; i < iterations; i++) {
-        count = linearSearchAll(text, pattern, benchmarkPositions);
-        benchmarkSink += count;
+        vector<int> positions = linearSearchAll(text, pattern);
+        checksum = checksum + (int)positions.size();
     }
     chrono::steady_clock::time_point finishTime = chrono::steady_clock::now();
     chrono::duration<double, micro> elapsed = finishTime - startTime;
@@ -637,11 +636,12 @@ double measureLinearTime(const string& text, const string& pattern, int iteratio
 
 double measureKmpTime(const string& text, const string& pattern, int iterations) {
     int i;
-    int count;
+    volatile int checksum = 0;
+    if (iterations <= 0) return 0.0;
     chrono::steady_clock::time_point startTime = chrono::steady_clock::now();
     for (i = 0; i < iterations; i++) {
-        count = kmpSearchAll(text, pattern, benchmarkPositions);
-        benchmarkSink += count;
+        vector<int> positions = kmpSearchAll(text, pattern);
+        checksum = checksum + (int)positions.size();
     }
     chrono::steady_clock::time_point finishTime = chrono::steady_clock::now();
     chrono::duration<double, micro> elapsed = finishTime - startTime;
@@ -650,11 +650,12 @@ double measureKmpTime(const string& text, const string& pattern, int iterations)
 
 double measureBoyerMooreTime(const string& text, const string& pattern, int iterations) {
     int i;
-    int count;
+    volatile int checksum = 0;
+    if (iterations <= 0) return 0.0;
     chrono::steady_clock::time_point startTime = chrono::steady_clock::now();
     for (i = 0; i < iterations; i++) {
-        count = boyerMooreSearchAll(text, pattern, benchmarkPositions);
-        benchmarkSink += count;
+        vector<int> positions = boyerMooreSearchAll(text, pattern);
+        checksum = checksum + (int)positions.size();
     }
     chrono::steady_clock::time_point finishTime = chrono::steady_clock::now();
     chrono::duration<double, micro> elapsed = finishTime - startTime;
@@ -663,11 +664,11 @@ double measureBoyerMooreTime(const string& text, const string& pattern, int iter
 
 void runBenchmarkCase(const string& caseName, const string& text,
                       const string& pattern, int iterations) {
-    int c1 = linearSearchAll(text, pattern, linearPositions);
-    int c2 = kmpSearchAll(text, pattern, kmpPositions);
-    int c3 = boyerMooreSearchAll(text, pattern, bmPositions);
-    bool same = positionsAreEqual(linearPositions, c1, kmpPositions, c2) &&
-                positionsAreEqual(linearPositions, c1, bmPositions, c3);
+    vector<int> linearPositions = linearSearchAll(text, pattern);
+    vector<int> kmpPositions = kmpSearchAll(text, pattern);
+    vector<int> bmPositions = boyerMooreSearchAll(text, pattern);
+    bool same = positionsAreEqual(linearPositions, kmpPositions) &&
+                positionsAreEqual(linearPositions, bmPositions);
 
     double linearTime = measureLinearTime(text, pattern, iterations);
     double kmpTime = measureKmpTime(text, pattern, iterations);
@@ -680,12 +681,11 @@ void runBenchmarkCase(const string& caseName, const string& text,
          << setw(12) << linearTime
          << setw(12) << kmpTime
          << setw(12) << bmTime
-         << setw(11) << c1
+         << setw(11) << linearPositions.size()
          << setw(9) << (same ? "OK" : "РАЗНЫЕ") << "\n";
 }
 
 void runBenchmarks() {
-    benchmarkSink = 0;
     cout << "\nСреднее время одного поиска, микросекунды:\n";
     cout << left << setw(10) << "Текст"
          << right << setw(8) << "Длина"
@@ -713,7 +713,6 @@ void runBenchmarks() {
     string worstText = generateTestText(10000, "a");
     string worstPattern = "aaaaaaaaaaaaaaaaaaaab";
     runBenchmarkCase("Худший", worstText, worstPattern, 100);
-
 }
 
 void showFinalSummary() {
