@@ -103,21 +103,21 @@ string removeExtraPunctuation(const string& text) {
         if (!isPunctuation(text[i])) {
             result.push_back(text[i]);
             i++;
-        } else {
-            int start = i;
-            int runLength = 0;
-            bool onlyDots = true;
-            while (i < (int)text.length() && isPunctuation(text[i])) {
-                if (text[i] != '.') onlyDots = false;
-                runLength++;
+        } else if (text[i] == '.') {
+            int dotCount = 0;
+            while (i < (int)text.length() && text[i] == '.') {
+                dotCount++;
                 i++;
             }
-            if (onlyDots && runLength >= 3) {
-                result = removeLastSpace(result);
-                result += "...";
-            } else {
-                if (text[start] == '.') result = removeLastSpace(result);
-                result.push_back(text[start]);
+            result = removeLastSpace(result);
+            if (dotCount >= 3) result += "...";
+            else result.push_back('.');
+        } else {
+            result.push_back(text[i]);
+            i++;
+            while (i < (int)text.length() &&
+                   isPunctuation(text[i]) && text[i] != '.') {
+                i++;
             }
         }
     }
